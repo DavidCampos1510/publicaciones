@@ -1,0 +1,107 @@
+/* =========================
+   CONTENEDOR GENERAL
+========================= */
+ion-content {
+  --padding-top: 12px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  text-align: left;
+}
+
+/* =========================
+   FORMULARIO (CLAVE PARA GUARDAR)
+========================= */
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* =========================
+   ION-ITEM SIN DESFASE
+========================= */
+ion-item {
+  --padding-start: 0;
+  --inner-padding-end: 0;
+  margin-bottom: 8px;
+  justify-content: flex-start;
+}
+
+/* =========================
+   TÍTULO Y DESCRIPCIÓN A ANCHO COMPLETO
+========================= */
+.full-width-item {
+  width: 100%;
+  --padding-start: 0;
+  --inner-padding-end: 0;
+}
+
+.full-width-item ion-input,
+.full-width-item ion-textarea {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* =========================
+   FOTOGRAFÍA (BOTÓN + IMAGEN AL COSTADO)
+========================= */
+.foto-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin: 12px 0 20px 0;
+}
+
+/* BOTÓN FOTOGRAFÍA */
+.foto-container ion-button {
+  height: 32px;
+  font-size: 13px;
+  --padding-start: 10px;
+  --padding-end: 10px;
+}
+
+/* =========================
+   PREVIEW IMAGEN (COMPLETA)
+========================= */
+.foto-preview {
+  flex: 1;
+  max-width: 280px;
+}
+
+.foto-preview ion-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+/* =========================
+   LABELS / INPUTS
+========================= */
+ion-label {
+  text-align: left;
+  align-self: flex-start;
+}
+
+ion-input,
+ion-textarea {
+  text-align: left;
+  font-size: 14px;
+}
+
+/* =========================
+   BOTÓN GUARDAR
+========================= */
+.guardar-container {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.guardar-btn {
+  margin-left: 0 !important;
+}
+

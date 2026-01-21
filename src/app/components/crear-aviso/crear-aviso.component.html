@@ -1,0 +1,72 @@
+<ion-content class="ion-padding">
+
+  <form #form="ngForm" (ngSubmit)="guardar(form)">
+
+    <!-- TÍTULO -->
+    <ion-item class="full-width-item" lines="none">
+      <ion-label position="stacked">Título</ion-label>
+      <ion-input
+        name="titulo"
+        required
+        minlength="5"
+        maxlength="40"
+        [(ngModel)]="titulo"
+        (ngModelChange)="capitalizarTitulo()"
+        #tituloCtrl="ngModel">
+      </ion-input>
+    </ion-item>
+
+    <ion-text color="danger" *ngIf="tituloCtrl.invalid && form.submitted">
+      <small *ngIf="tituloCtrl.errors?.['required']">
+        El título es obligatorio
+      </small>
+      <small *ngIf="tituloCtrl.errors?.['minlength']">
+        El título debe tener al menos 5 caracteres
+      </small>
+    </ion-text>
+
+    <!-- FOTOGRAFÍA -->
+    <div class="foto-container">
+      <ion-button size="small" color="medium" (click)="tomarFoto()">
+        <ion-icon name="camera-outline" slot="start"></ion-icon>
+        FOTOGRAFÍA
+      </ion-button>
+
+      <div class="foto-preview" *ngIf="imagen">
+        <ion-img [src]="imagen"></ion-img>
+      </div>
+    </div>
+
+    <!-- DESCRIPCIÓN -->
+    <ion-item class="full-width-item" lines="none">
+      <ion-label position="stacked">Descripción</ion-label>
+      <ion-textarea
+        name="descripcion"
+        rows="4"
+        required
+        minlength="20"
+        [(ngModel)]="descripcion"
+        (ngModelChange)="capitalizarDescripcion()"
+        #descCtrl="ngModel">
+      </ion-textarea>
+    </ion-item>
+
+    <ion-text color="danger" *ngIf="descCtrl.invalid && form.submitted">
+      <small *ngIf="descCtrl.errors?.['required']">
+        La descripción es obligatoria
+      </small>
+      <small *ngIf="descCtrl.errors?.['minlength']">
+        La descripción debe tener al menos 20 caracteres
+      </small>
+    </ion-text>
+
+    <!-- GUARDAR -->
+    <div class="guardar-container">
+      <ion-button class="guardar-btn" type="submit">
+        GUARDAR
+      </ion-button>
+    </div>
+
+  </form>
+
+</ion-content>

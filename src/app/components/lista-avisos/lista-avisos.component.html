@@ -1,0 +1,59 @@
+<ion-list *ngIf="publicaciones.length > 0">
+
+  <ion-card
+    *ngFor="let pub of publicaciones"
+    class="pub-card"
+    (click)="toggleDescripcion(pub.id)">
+
+    <div class="card-row">
+
+      <!-- IMAGEN -->
+      <div class="img-container" *ngIf="pub.imagen">
+        <ion-img [src]="pub.imagen"></ion-img>
+      </div>
+
+      <!-- TEXTO (2 LÍNEAS CONTROLADAS) -->
+      <div class="texto-container">
+        <div class="titulo">
+          <span class="linea-1">
+            {{ obtenerPrimeraLinea(pub.titulo) }}
+          </span>
+
+          <span
+            class="linea-2"
+            *ngIf="obtenerSegundaLinea(pub.titulo)">
+            {{ obtenerSegundaLinea(pub.titulo) }}
+          </span>
+        </div>
+
+        <!-- DESCRIPCIÓN (AL PULSAR) -->
+        <div
+          class="descripcion"
+          *ngIf="publicacionAbiertaId === pub.id">
+          {{ pub.descripcion }}
+        </div>
+      </div>
+
+      <!-- FECHA -->
+      <div class="fecha">
+        {{ pub.fecha | date:'yyyy-MM-dd' }}
+      </div>
+
+      <!-- ELIMINAR -->
+      <ion-button
+        fill="clear"
+        class="btn-delete"
+        (click)="solicitarEliminar(pub)">
+        <ion-icon name="trash-outline" size="large"></ion-icon>
+      </ion-button>
+
+    </div>
+
+  </ion-card>
+
+</ion-list>
+
+<ion-item *ngIf="publicaciones.length === 0">
+  <ion-label>No hay publicaciones</ion-label>
+</ion-item>
+

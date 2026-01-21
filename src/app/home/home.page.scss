@@ -1,0 +1,12 @@
+/* HOME */
+
+/* Evita que el FAB choque con la barra del sistema */
+ion-fab {
+  margin-bottom: calc(16px + env(safe-area-inset-bottom));
+}
+
+/* Ajuste general del contenido */
+ion-content {
+  --padding-start: 0;
+  --padding-end: 0;
+}
